@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Rof - تجربة قهوة أسطورية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #1A120B;
+            --primary: #3C2A21;
+            --secondary: #582F0E;
+            --accent-gold: #FFD700;
+            --accent-copper: #E25822;
+            --light: #F8F0E5;
+            --dark: #100B06;
+            --transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'El Messiri', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* الشعار والتنقل المتطور */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 10000;
+            padding: 20px 0;
+            transition: var(--transition);
+            background: rgba(26, 18, 11, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        .header-scrolled {
+            padding: 15px 0;
+            background: rgba(26, 18, 11, 0.98);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            z-index: 1001;
+        }
+
+        .logo-icon {
+            font-size: 2.8rem;
+            color: var(--accent-gold);
+            animation: pulse 3s infinite;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--accent-gold), var(--accent-copper));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            padding: 8px 0;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--accent-gold), var(--accent-copper));
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+            left: 0;
+        }
+
+        /* قسم الهيرو المتطور */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(16, 11, 6, 0.85), rgba(16, 11, 6, 0.95)), 
+                        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 5.5rem;
+            margin-bottom: 25px;
+            background: linear-gradient(to right, var(--accent-gold), var(--accent-copper));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(255, 215, 0, 0.6);
+            animation: fadeInDown 1.5s ease;
+            line-height: 1.2;
+            letter-spacing: 2px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 50px;
+            color: var(--light);
+            animation: fadeInUp 1.5s ease;
+            font-weight: 300;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-copper));
+            color: var(--dark);
+            padding: 18px 50px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.8s;
+        }
+
+        .btn:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn:hover:before {
+            left: 100%;
+        }
+
+        /* جسيمات متحركة في الخلفية */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 215, 0, 0.3);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        /* قسم المميزات المتطور */
+        .features {
+            padding: 150px 0;
+            background: var(--primary-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 100px;
+            position: relative;
+            font-size: 3.5rem;
+            color: var(--light);
+        }
+
+        .section-title:after {
+            content: "";
+            position: absolute;
+            bottom: -30px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 150px;
+            height: 5px;
+            background: linear-gradient(to right, var(--accent-gold), var(--accent-copper));
+            border-radius: 5px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+        }
+
+        .feature-card {
+            background: rgba(44, 24, 16, 0.7);
+            padding: 50px 40px;
+            border-radius: 25px;
+            text-align: center;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .feature-card:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            transform: rotate(30deg);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-20px) scale(1.03);
+            border-color: rgba(212, 175, 55, 0.5);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .feature-card:hover:before {
+            transform: rotate(0deg);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            color: var(--accent-gold);
+            background: linear-gradient(to right, var(--accent-gold), var(--accent-copper));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.4));
+        }
+
+        .feature-title {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: var(--light);
+        }
+
+        .feature-desc {
+            color: var(--light);
+            opacity: 0.9;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        /* قسم القهوة المميزة المتطور */
+        .signature-coffees {
+            padding: 150px 0;
+            background: linear-gradient(to bottom, var(--primary-dark), var(--dark));
+            position: relative;
+        }
+
+        .coffees-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 80px;
+        }
+
+        .coffee-card {
+            width: 380px;
+            height: 500px;
+            perspective: 1500px;
+        }
+
+        .coffee-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 1s;
+            transform-style: preserve-3d;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            border-radius: 25px;
+        }
+
+        .coffee-card:hover .coffee-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .coffee-card-front, .coffee-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 25px;
+            overflow: hidden;
+        }
+
+        .coffee-card-front {
+            background-color: var(--primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            background-position: center;
+            background-size: cover;
+        }
+
+        .coffee-card-back {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .coffee-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            transition: var(--transition);
+        }
+
+        .coffee-card:hover .coffee-image {
+            transform: scale(1.1);
+        }
+
+        .coffee-overlay {
+            background: linear-gradient(to top, var(--dark), transparent);
+            padding: 40px 30px;
+            color: var(--light);
+            z-index: 2;
+        }
+
+        .coffee-name {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: var(--accent-gold);
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .coffee-origin {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+        .coffee-description {
+            margin-bottom: 30px;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .coffee-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* قسم المعرض المتطور */
+        .gallery {
+            padding: 150px 0;
+            background: var(--dark);
+            position: relative;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 80px;
+        }
+
+        .gallery-item {
+            height: 350px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.15);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, var(--dark), transparent);
+            padding: 40px 30px 30px;
+            opacity: 0;
+            transition: var(--transition);
+            transform: translateY(20px);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* الفوتر المتطور */
+        footer {
+            background: linear-gradient(to bottom, var(--dark), #000);
+            padding: 100px 0 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--accent-gold);
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 70px;
+            height: 4px;
+            background: var(--accent-gold);
+            border-radius: 4px;
+        }
+
+        .footer-section p {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            opacity: 0.8;
+            line-height: 1.8;
+        }
+
+        .footer-contact {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .footer-contact i {
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+            min-width: 25px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .social-link:hover {
+            background: var(--accent-gold);
+            color: var(--dark);
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.3);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 80px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1.2rem;
+            opacity: 0.7;
+        }
+
+        /* تأثيرات الحركة المتقدمة */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-70px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(70px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            }
+            50% {
+                transform: scale(1.1);
+                text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+            }
+            100% {
+                transform: scale(1);
+                text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* التجاوب مع الشاشات */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 4.5rem;
+            }
+            
+            .section-title {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .header-container {
+                flex-direction: column;
+                gap: 25px;
+            }
+            
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero-title {
+                font-size: 3.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .feature-card, .coffee-card {
+                width: 100%;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .btn {
+                padding: 15px 40px;
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .feature-title {
+                font-size: 1.8rem;
+            }
+            
+            .feature-desc {
+                font-size: 1.1rem;
+            }
+            
+            .coffee-name {
+                font-size: 1.8rem;
+            }
+            
+            .coffee-description {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* تأثيرات التمرير */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(80px);
+            transition: opacity 1.2s ease, transform 1.2s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-mug-hot"></i></div>
+                <div class="logo-text">Coffee Rof</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#features">المميزات</a></li>
+                <li><a href="#coffees">قهوتنا</a></li>
+                <li><a href="#gallery">المعرض</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- الهيرو -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="particles" id="particles"></div>
+        <div class="container hero-content">
+            <h1 class="hero-title">تجربة قهوة أسطورية</h1>
+            <p class="hero-subtitle">استمتع بأجود أنواع القهوة المحمصة يدوياً في أجواء لا تضاهى، حيث يلتقي الفن بالإتقان لصنع تجربة فريدة</p>
+            <a href="#coffees" class="btn">استكشف قهوتنا</a>
+        </div>
+    </section>
+
+    <!-- المميزات -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">لماذا Coffee Rof؟</h2>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-gem"></i></div>
+                    <h3 class="feature-title">جودة استثنائية</h3>
+                    <p class="feature-desc">نختار أفضل حبوب البن من حول العالم ونحمصها يدوياً لنقدم لك أطيب النكهات والأعلى جودة على الإطلاق</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-crown"></i></div>
+                    <h3 class="feature-title">تجربة فريدة</h3>
+                    <p class="feature-desc">تصميم داخلي فريد يخلق أجواءً مريحة ومناسبة للعمل والاسترخاء واللقاءات، مع خدمة لا مثيل لها</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-heart"></i></div>
+                    <h3 class="feature-title">صنع بحب</h3>
+                    <p class="feature-desc">كل كوب قهوة نقدمه يصنع برعاية واهتمام فائقين لضمان تجربة لا تنسى تتجاوز كل التوقعات</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- القهوة المميزة -->
+    <section class="signature-coffees" id="coffees">
+        <div class="container">
+            <h2 class="section-title">قهوتنا الأسطورية</h2>
+            <div class="coffees-container">
+                <div class="coffee-card fade-in">
+                    <div class="coffee-card-inner">
+                        <div class="coffee-card-front" style="background-image: url('https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');">
+                            <div class="coffee-overlay">
+                                <h3 class="coffee-name">إسبريسو روف</h3>
+                                <p class="coffee-origin">إثيوبيا - منطقة سيدامو</p>
+                            </div>
+                        </div>
+                        <div class="coffee-card-back">
+                            <h3 class="coffee-name">إسبريسو روف</h3>
+                            <p class="coffee-description">خلطة خاصة حصرية من أجود حبوب البن الإثيوبي، ذات نكهة غنية مع تلميحات من الشوكولاتة الداكنة والكرز والحمضيات</p>
+                            <p class="coffee-price">30 ر.س</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="coffee-card fade-in">
+                    <div class="coffee-card-inner">
+                        <div class="coffee-card-front" style="background-image: url('https://images.unsplash.com/photo-1561047029-3000c68339ca?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');">
+                            <div class="coffee-overlay">
+                                <h3 class="coffee-name">لاتيه الذهب</h3>
+                                <p class="coffee-origin">كولومبيا - منطقة هويلا</p>
+                            </div>
+                        </div>
+                        <div class="coffee-card-back">
+                            <h3 class="coffee-name">لاتيه الذهب</h3>
+                            <p class="coffee-description">مزيج متناغم من الإسبريسو الكولومبي والحليب العضوي مع مستخلص الفانيليا الذهبية ولمسة من العسل الطبيعي</p>
+                            <p class="coffee-price">35 ر.س</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="coffee-card fade-in">
+                    <div class="coffee-card-inner">
+                        <div class="coffee-card-front" style="background-image: url('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');">
+                            <div class="coffee-overlay">
+                                <h3 class="coffee-name">موكا التشيز كيك</h3>
+                                <p class="coffee-origin">البرازيل - منطقة سيرا دا مانتيكويرا</p>
+                            </div>
+                        </div>
+                        <div class="coffee-card-back">
+                            <h3 class="coffee-name">موكا التشيز كيك</h3>
+                            <p class="coffee-description">قهوة برازيلية ناعمة مع نكهات التشيز كيك والشوكولاتة الداكنة، مغطاة بكريمة الفانيليا ورذاذ الكراميل</p>
+                            <p class="coffee-price">38 ر.س</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- المعرض -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title">معرض Coffee Rof</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="ديكور المقهى">
+                    <div class="gallery-overlay">
+                        <h3>الأجواء الداخلية الفاخرة</h3>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="إعداد القهوة">
+                    <div class="gallery-overlay">
+                        <h3>فن الباريستا المتقن</h3>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://images.unsplash.com/photo-1559620192-032c4bc4674e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="حلويات">
+                    <div class="gallery-overlay">
+                        <h3>الحلويات الطازجة الشهية</h3>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://images.unsplash.com/photo-1463797221720-6b07e6426c24?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="تصميم داخلي">
+                    <div class="gallery-overlay">
+                        <h3>التصميم الداخلي الأسطوري</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer id="contact">
+        <div class="container footer-container">
+            <div class="footer-section">
+                <h3>Coffee Rof</h3>
+                <p>وجهتك المفضلة لتجربة قهوة استثنائية في أجواء لا تضاهى، حيث يلتقي الذوق الرفيع بالفن والإبداع.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-snapchat-ghost"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>ساعات العمل</h3>
+                <p>الأحد - الخميس: 7 صباحاً - 12 منتصف الليل</p>
+                <p>الجمعة - السبت: 8 صباحاً - 1 منتصف الليل</p>
+            </div>
+            <div class="footer-section">
+                <h3>تواصل معنا</h3>
+                <div class="footer-contact">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>شارع الملك عبدالله، الرياض، المملكة العربية السعودية</p>
+                </div>
+                <div class="footer-contact">
+                    <i class="fas fa-phone"></i>
+                    <p>+966 12 345 6789</p>
+                </div>
+                <div class="footer-contact">
+                    <i class="fas fa-envelope"></i>
+                    <p>info@coffeerof.com</p>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Coffee Rof. جميع الحقوق محفوظة. تصميم أسطوري لا يقارن</p>
+        </div>
+    </footer>
+
+    <script>
+        // إنشاء جسيمات متحركة في الخلفية
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // أحجام وألوان عشوائية
+                const size = Math.random() * 15 + 5;
+                const colors = [
+                    'rgba(255, 215, 0, 0.5)',
+                    'rgba(226, 88, 34, 0.5)',
+                    'rgba(255, 255, 255, 0.3)',
+                    'rgba(200, 160, 60, 0.4)'
+                ];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.background = color;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.animationDuration = `${Math.random() * 20 + 10}s`;
+                particle.style.animationDelay = `-${Math.random() * 20}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // تأثيرات التمرير
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            
+            const fadeElements = document.querySelectorAll('.fade-in');
+            const header = document.getElementById('header');
+            
+            const fadeObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            fadeElements.forEach(element => {
+                fadeObserver.observe(element);
+            });
+            
+            // التنقل السلس
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // تأثير التظليل للهيدر عند التمرير
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    header.classList.add('header-scrolled');
+                } else {
+                    header.classList.remove('header-scrolled');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
